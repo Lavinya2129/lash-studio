@@ -1,0 +1,1373 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lash Studio • Cílios Perfeitos</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --rose: #c9967a;
+  --blush: #f0d9cc;
+  --cream: #fdf8f4;
+  --nude: #e8c9b5;
+  --gold: #c9a96e;
+  --dark: #2c1f1a;
+  --muted: #8a6f62;
+  --white: #ffffff;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Jost', sans-serif;
+  background: var(--cream);
+  color: var(--dark);
+  overflow-x: hidden;
+}
+
+/* ─── SCROLLBAR ─────────────────────────────── */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: var(--cream); }
+::-webkit-scrollbar-thumb { background: var(--rose); border-radius: 10px; }
+
+/* ─── NAV ────────────────────────────────────── */
+nav {
+  position: fixed; top: 0; width: 100%; z-index: 1000;
+  padding: 1.2rem 2.5rem;
+  display: flex; justify-content: space-between; align-items: center;
+  background: rgba(253,248,244,0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(201,150,122,0.15);
+  transition: box-shadow .3s;
+}
+nav.scrolled { box-shadow: 0 4px 30px rgba(44,31,26,.07); }
+
+.nav-logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.6rem; font-weight: 600;
+  color: var(--rose); letter-spacing: .04em;
+  text-decoration: none;
+}
+.nav-logo span { color: var(--gold); font-style: italic; }
+
+.nav-links {
+  display: flex; gap: 2rem; list-style: none;
+}
+.nav-links a {
+  text-decoration: none; color: var(--muted);
+  font-size: .82rem; letter-spacing: .1em; text-transform: uppercase;
+  transition: color .3s;
+}
+.nav-links a:hover { color: var(--rose); }
+
+.hamburger {
+  display: none; flex-direction: column; gap: 5px; cursor: pointer;
+  background: none; border: none;
+}
+.hamburger span {
+  width: 24px; height: 1.5px; background: var(--rose);
+  transition: all .3s;
+}
+
+.mobile-menu {
+  display: none; position: fixed; top: 0; left: 0;
+  width: 100%; height: 100vh;
+  background: var(--cream); z-index: 999;
+  flex-direction: column; justify-content: center; align-items: center;
+  gap: 2.5rem;
+}
+.mobile-menu.open { display: flex; }
+.mobile-menu a {
+  text-decoration: none; color: var(--dark);
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2rem; font-weight: 300;
+  transition: color .3s;
+}
+.mobile-menu a:hover { color: var(--rose); }
+.mobile-close {
+  position: absolute; top: 1.5rem; right: 2rem;
+  font-size: 2rem; background: none; border: none;
+  color: var(--rose); cursor: pointer;
+}
+
+/* ─── HERO ───────────────────────────────────── */
+#home {
+  min-height: 100vh;
+  display: grid; grid-template-columns: 1fr 1fr;
+  align-items: center;
+  padding-top: 80px;
+  overflow: hidden;
+}
+
+.hero-content {
+  padding: 5rem 4rem 5rem 6rem;
+  animation: fadeUp .9s ease both;
+}
+
+.hero-eyebrow {
+  font-size: .72rem; letter-spacing: .22em; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 1.5rem;
+  display: flex; align-items: center; gap: .8rem;
+}
+.hero-eyebrow::before {
+  content: ''; width: 36px; height: 1px; background: var(--gold);
+}
+
+.hero-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(3rem, 5vw, 5.5rem);
+  font-weight: 300; line-height: 1.12;
+  color: var(--dark);
+  margin-bottom: 1.8rem;
+}
+.hero-title em { font-style: italic; color: var(--rose); }
+
+.hero-subtitle {
+  font-size: .95rem; color: var(--muted);
+  line-height: 1.9; max-width: 420px;
+  margin-bottom: 3rem;
+}
+
+.btn-primary {
+  display: inline-flex; align-items: center; gap: .7rem;
+  background: var(--rose); color: var(--white);
+  padding: 1rem 2.4rem;
+  border-radius: 50px;
+  text-decoration: none;
+  font-size: .85rem; letter-spacing: .1em; text-transform: uppercase;
+  transition: all .3s;
+  box-shadow: 0 8px 30px rgba(201,150,122,.35);
+}
+.btn-primary:hover {
+  background: var(--dark); transform: translateY(-2px);
+  box-shadow: 0 12px 40px rgba(44,31,26,.2);
+}
+
+.btn-secondary {
+  display: inline-flex; align-items: center; gap: .7rem;
+  background: transparent; color: var(--rose);
+  padding: .95rem 2.4rem;
+  border-radius: 50px;
+  border: 1px solid var(--rose);
+  text-decoration: none;
+  font-size: .85rem; letter-spacing: .1em; text-transform: uppercase;
+  transition: all .3s;
+}
+.btn-secondary:hover {
+  background: var(--rose); color: var(--white);
+}
+
+.hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+.hero-visual {
+  height: 100vh; position: relative; overflow: hidden;
+  animation: fadeIn 1.2s ease both;
+}
+.hero-visual::before {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(135deg, var(--blush) 0%, var(--nude) 50%, var(--rose) 100%);
+  opacity: .15;
+}
+.hero-img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+}
+.hero-visual-placeholder {
+  width: 100%; height: 100%;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  background: linear-gradient(160deg, #f5e6de 0%, #e8c9b5 50%, #d4a99a 100%);
+}
+.hero-lash-svg {
+  width: 340px; max-width: 80%;
+}
+.hero-badge {
+  position: absolute; bottom: 2.5rem; left: 2rem;
+  background: rgba(255,255,255,.92); backdrop-filter: blur(8px);
+  border-radius: 16px; padding: 1.2rem 1.6rem;
+  display: flex; align-items: center; gap: 1rem;
+  box-shadow: 0 8px 32px rgba(44,31,26,.12);
+  animation: fadeUp .9s .4s ease both;
+}
+.badge-icon { font-size: 2rem; }
+.badge-text p { font-size: .72rem; color: var(--muted); }
+.badge-text strong { font-size: 1.1rem; color: var(--dark); font-weight: 500; }
+
+/* ─── DIVIDER ────────────────────────────────── */
+.divider {
+  text-align: center; padding: 3rem 2rem;
+  display: flex; align-items: center; justify-content: center;
+  gap: 1.5rem; color: var(--rose);
+  font-size: .75rem; letter-spacing: .2em; text-transform: uppercase;
+}
+.divider::before, .divider::after {
+  content: ''; flex: 1; max-width: 120px;
+  height: 1px; background: var(--nude);
+}
+
+/* ─── SECTION BASE ────────────────────────────── */
+section { padding: 6rem 6rem; }
+.section-label {
+  font-size: .72rem; letter-spacing: .2em; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 1rem;
+}
+.section-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2.2rem, 4vw, 3.8rem);
+  font-weight: 300; line-height: 1.15; color: var(--dark);
+  margin-bottom: 1.2rem;
+}
+.section-title em { font-style: italic; color: var(--rose); }
+.section-sub {
+  color: var(--muted); font-size: .9rem; line-height: 1.9;
+  max-width: 520px; margin-bottom: 3.5rem;
+}
+
+/* ─── SERVICES ───────────────────────────────── */
+#servicos { background: var(--white); }
+
+.services-header { text-align: center; }
+.services-header .section-sub { margin: 0 auto 3.5rem; }
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+
+.service-card {
+  border: 1px solid rgba(201,150,122,.18);
+  border-radius: 20px;
+  padding: 2.4rem 2rem;
+  transition: all .4s;
+  cursor: default;
+  position: relative; overflow: hidden;
+}
+.service-card::after {
+  content: ''; position: absolute;
+  bottom: 0; left: 0; width: 100%; height: 3px;
+  background: linear-gradient(90deg, var(--rose), var(--gold));
+  transform: scaleX(0); transform-origin: left;
+  transition: transform .4s;
+}
+.service-card:hover {
+  box-shadow: 0 16px 48px rgba(201,150,122,.18);
+  transform: translateY(-4px);
+  border-color: rgba(201,150,122,.4);
+}
+.service-card:hover::after { transform: scaleX(1); }
+
+.service-icon { font-size: 2.4rem; margin-bottom: 1.2rem; }
+.service-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.5rem; font-weight: 600; color: var(--dark);
+  margin-bottom: .5rem;
+}
+.service-desc {
+  font-size: .85rem; color: var(--muted);
+  line-height: 1.8; margin-bottom: 1.5rem;
+}
+.service-duration {
+  font-size: .75rem; color: var(--gold);
+  letter-spacing: .08em; margin-bottom: 1rem;
+}
+.service-price {
+  display: flex; align-items: baseline; gap: .3rem;
+}
+.price-from { font-size: .72rem; color: var(--muted); }
+.price-value {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2rem; font-weight: 600; color: var(--rose);
+}
+
+/* ─── PROMO ──────────────────────────────────── */
+.promo-banner {
+  margin: 0 6rem;
+  background: linear-gradient(135deg, var(--rose) 0%, #c07055 100%);
+  border-radius: 24px;
+  padding: 3rem 4rem;
+  display: flex; justify-content: space-between; align-items: center;
+  gap: 2rem; flex-wrap: wrap;
+  position: relative; overflow: hidden;
+}
+.promo-banner::before {
+  content: '✦'; position: absolute;
+  font-size: 10rem; color: rgba(255,255,255,.05);
+  right: 3rem; top: -1rem; line-height: 1;
+}
+.promo-text p { font-size: .82rem; color: rgba(255,255,255,.7); letter-spacing: .1em; text-transform: uppercase; margin-bottom: .5rem; }
+.promo-text h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2.2rem; font-weight: 300; color: var(--white);
+}
+.promo-text h3 strong { font-weight: 600; }
+.btn-promo {
+  display: inline-flex; align-items: center; gap: .6rem;
+  background: var(--white); color: var(--rose);
+  padding: .9rem 2rem; border-radius: 50px;
+  text-decoration: none;
+  font-size: .82rem; letter-spacing: .1em; text-transform: uppercase;
+  transition: all .3s; white-space: nowrap;
+}
+.btn-promo:hover { background: var(--dark); color: var(--white); }
+
+/* ─── AGENDAMENTO ────────────────────────────── */
+#agendamento {
+  background: linear-gradient(160deg, var(--cream) 60%, var(--blush) 100%);
+}
+.agendamento-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 5rem; align-items: start;
+}
+.schedule-form {
+  background: var(--white);
+  border-radius: 24px; padding: 3rem;
+  box-shadow: 0 8px 48px rgba(201,150,122,.12);
+}
+.form-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.8rem; font-weight: 400; color: var(--dark);
+  margin-bottom: .5rem;
+}
+.form-sub { font-size: .82rem; color: var(--muted); margin-bottom: 2rem; }
+
+.form-group { margin-bottom: 1.4rem; }
+.form-group label {
+  display: block; font-size: .75rem; letter-spacing: .1em;
+  text-transform: uppercase; color: var(--muted);
+  margin-bottom: .5rem;
+}
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%; padding: .85rem 1.1rem;
+  border: 1px solid rgba(201,150,122,.3);
+  border-radius: 12px;
+  font-family: 'Jost', sans-serif;
+  font-size: .9rem; color: var(--dark);
+  background: var(--cream);
+  outline: none; transition: border-color .3s;
+  appearance: none;
+}
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  border-color: var(--rose);
+  box-shadow: 0 0 0 3px rgba(201,150,122,.12);
+}
+.form-group textarea { resize: vertical; min-height: 90px; }
+
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+.btn-whatsapp {
+  width: 100%; padding: 1.1rem;
+  background: #25D366; color: var(--white);
+  border: none; border-radius: 50px; cursor: pointer;
+  font-family: 'Jost', sans-serif;
+  font-size: .9rem; letter-spacing: .08em; text-transform: uppercase;
+  display: flex; align-items: center; justify-content: center; gap: .7rem;
+  transition: all .3s;
+  box-shadow: 0 8px 24px rgba(37,211,102,.3);
+}
+.btn-whatsapp:hover {
+  background: #1ebe5d; transform: translateY(-2px);
+  box-shadow: 0 12px 32px rgba(37,211,102,.4);
+}
+
+.schedule-info { padding-top: 1rem; }
+
+.info-cards { display: flex; flex-direction: column; gap: 1.5rem; }
+.info-card {
+  display: flex; gap: 1.4rem; align-items: flex-start;
+  padding: 1.8rem; border-radius: 16px;
+  background: var(--white);
+  box-shadow: 0 4px 20px rgba(201,150,122,.08);
+}
+.info-card-icon {
+  width: 48px; height: 48px; border-radius: 50%;
+  background: var(--blush);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.3rem; flex-shrink: 0;
+}
+.info-card h4 {
+  font-size: 1rem; font-weight: 500; color: var(--dark); margin-bottom: .3rem;
+}
+.info-card p { font-size: .82rem; color: var(--muted); line-height: 1.7; }
+
+/* ─── ANTES E DEPOIS ─────────────────────────── */
+#galeria { background: var(--white); }
+.gallery-header { text-align: center; }
+.gallery-header .section-sub { margin: 0 auto 3rem; }
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.2rem;
+}
+.gallery-item {
+  border-radius: 16px; overflow: hidden;
+  aspect-ratio: 3/4; position: relative;
+  cursor: pointer;
+}
+.gallery-item:first-child {
+  grid-column: span 2; aspect-ratio: unset;
+}
+.gallery-placeholder {
+  width: 100%; height: 100%; min-height: 260px;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  position: relative; overflow: hidden;
+}
+.gallery-item:nth-child(1) .gallery-placeholder {
+  background: linear-gradient(160deg, #e8c9b5, #c9967a);
+}
+.gallery-item:nth-child(2) .gallery-placeholder {
+  background: linear-gradient(160deg, #f0d9cc, #d4a99a);
+}
+.gallery-item:nth-child(3) .gallery-placeholder {
+  background: linear-gradient(160deg, #e2d5cc, #c9b09e);
+}
+.gallery-item:nth-child(4) .gallery-placeholder {
+  background: linear-gradient(160deg, #d4c5bb, #b89080);
+}
+.gallery-item:nth-child(5) .gallery-placeholder {
+  background: linear-gradient(160deg, #f5e6de, #e8c9b5);
+}
+
+.gallery-overlay {
+  position: absolute; inset: 0;
+  background: rgba(44,31,26,.45);
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  opacity: 0; transition: opacity .4s;
+}
+.gallery-item:hover .gallery-overlay { opacity: 1; }
+.gallery-label {
+  display: flex; gap: 2rem;
+}
+.gallery-label span {
+  background: rgba(255,255,255,.2);
+  border: 1px solid rgba(255,255,255,.4);
+  color: var(--white);
+  padding: .4rem 1rem; border-radius: 20px;
+  font-size: .72rem; letter-spacing: .1em; text-transform: uppercase;
+}
+.gallery-placeholder-icon { font-size: 3rem; opacity: .35; }
+.gallery-placeholder-text {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.1rem; color: var(--white); opacity: .7; margin-top: .5rem;
+}
+
+/* ─── SOBRE ──────────────────────────────────── */
+#sobre {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 6rem; align-items: center;
+  background: var(--cream);
+}
+.sobre-visual { position: relative; }
+.sobre-img-wrap {
+  border-radius: 32px; overflow: hidden;
+  aspect-ratio: 4/5;
+}
+.sobre-placeholder {
+  width: 100%; height: 100%; min-height: 500px;
+  background: linear-gradient(160deg, var(--blush) 0%, var(--nude) 60%, var(--rose) 100%);
+  display: flex; align-items: center; justify-content: center;
+  flex-direction: column; gap: 1rem;
+}
+.sobre-placeholder-icon { font-size: 5rem; opacity: .4; }
+.sobre-badge {
+  position: absolute; right: -2rem; bottom: 3rem;
+  background: var(--white);
+  border-radius: 20px; padding: 1.5rem 1.8rem;
+  box-shadow: 0 8px 32px rgba(44,31,26,.12);
+  text-align: center;
+}
+.sobre-badge .num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 3rem; font-weight: 600; color: var(--rose);
+  line-height: 1;
+}
+.sobre-badge .txt { font-size: .75rem; color: var(--muted); margin-top: .2rem; }
+
+.sobre-content .section-sub { margin-bottom: 2.5rem; }
+
+.certs {
+  display: flex; flex-wrap: wrap; gap: .8rem;
+  margin-bottom: 2.5rem;
+}
+.cert-tag {
+  background: var(--blush); color: var(--rose);
+  padding: .4rem 1rem; border-radius: 20px;
+  font-size: .75rem; letter-spacing: .06em;
+}
+
+.stats-row {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem; margin-top: 2.5rem;
+}
+.stat-item { text-align: center; padding: 1.4rem; border-radius: 16px; background: var(--white); }
+.stat-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2.2rem; font-weight: 600; color: var(--rose);
+}
+.stat-label { font-size: .75rem; color: var(--muted); margin-top: .2rem; }
+
+/* ─── DICAS ──────────────────────────────────── */
+#dicas { background: var(--dark); }
+#dicas .section-label { color: var(--gold); }
+#dicas .section-title { color: var(--white); }
+#dicas .section-sub { color: rgba(255,255,255,.5); }
+#dicas .section-title em { color: var(--nude); }
+
+.dicas-header { text-align: center; }
+.dicas-header .section-sub { margin: 0 auto 3.5rem; }
+
+.dicas-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.2rem;
+}
+.dica-card {
+  background: rgba(255,255,255,.04);
+  border: 1px solid rgba(255,255,255,.08);
+  border-radius: 20px; padding: 2rem 1.8rem;
+  transition: all .4s;
+}
+.dica-card:hover {
+  background: rgba(201,150,122,.12);
+  border-color: rgba(201,150,122,.3);
+  transform: translateY(-3px);
+}
+.dica-icon { font-size: 2rem; margin-bottom: 1rem; }
+.dica-title { font-size: 1rem; font-weight: 500; color: var(--white); margin-bottom: .6rem; }
+.dica-text { font-size: .82rem; color: rgba(255,255,255,.5); line-height: 1.8; }
+
+/* ─── DEPOIMENTOS ────────────────────────────── */
+#depoimentos { background: var(--white); }
+.dep-header { text-align: center; }
+.dep-header .section-sub { margin: 0 auto 3.5rem; }
+
+.dep-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+.dep-card {
+  border: 1px solid rgba(201,150,122,.18);
+  border-radius: 20px; padding: 2.2rem;
+  transition: box-shadow .4s;
+}
+.dep-card:hover { box-shadow: 0 12px 40px rgba(201,150,122,.14); }
+
+.dep-stars { color: var(--gold); font-size: 1rem; margin-bottom: 1rem; }
+.dep-text {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.15rem; font-style: italic;
+  color: var(--dark); line-height: 1.7; margin-bottom: 1.5rem;
+}
+.dep-author { display: flex; align-items: center; gap: .9rem; }
+.dep-avatar {
+  width: 44px; height: 44px; border-radius: 50%;
+  background: var(--blush);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.2rem; flex-shrink: 0;
+}
+.dep-name { font-size: .9rem; font-weight: 500; color: var(--dark); }
+.dep-date { font-size: .75rem; color: var(--muted); margin-top: .1rem; }
+
+/* ─── CONTATO ────────────────────────────────── */
+#contato {
+  background: linear-gradient(160deg, var(--cream) 0%, var(--blush) 100%);
+}
+.contato-grid {
+  display: grid; grid-template-columns: 1.2fr 1fr;
+  gap: 5rem; align-items: start;
+}
+.contato-info .section-sub { margin-bottom: 3rem; }
+
+.contact-items { display: flex; flex-direction: column; gap: 1.8rem; }
+.contact-item { display: flex; gap: 1.2rem; align-items: flex-start; }
+.contact-icon {
+  width: 52px; height: 52px; border-radius: 14px;
+  background: var(--white);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.4rem; flex-shrink: 0;
+  box-shadow: 0 4px 16px rgba(201,150,122,.15);
+}
+.contact-item h4 { font-size: .85rem; font-weight: 500; color: var(--dark); margin-bottom: .3rem; }
+.contact-item p { font-size: .82rem; color: var(--muted); line-height: 1.7; }
+.contact-item a { color: var(--rose); text-decoration: none; }
+.contact-item a:hover { text-decoration: underline; }
+
+.contato-cta {
+  background: var(--white); border-radius: 24px;
+  padding: 3rem; text-align: center;
+  box-shadow: 0 8px 48px rgba(201,150,122,.12);
+}
+.contato-cta h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2rem; font-weight: 300; color: var(--dark);
+  margin-bottom: 1rem;
+}
+.contato-cta p { font-size: .88rem; color: var(--muted); margin-bottom: 2rem; line-height: 1.8; }
+.social-btns {
+  display: flex; flex-direction: column; gap: 1rem;
+}
+.btn-ig {
+  display: flex; align-items: center; justify-content: center; gap: .7rem;
+  background: linear-gradient(135deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+  color: var(--white); padding: 1rem 2rem; border-radius: 50px;
+  text-decoration: none;
+  font-size: .85rem; letter-spacing: .08em; text-transform: uppercase;
+  transition: opacity .3s, transform .3s;
+}
+.btn-ig:hover { opacity: .88; transform: translateY(-2px); }
+
+.horario-box {
+  margin-top: 2.5rem; padding: 1.5rem;
+  background: var(--blush); border-radius: 16px;
+}
+.horario-box h4 {
+  font-size: .75rem; letter-spacing: .15em; text-transform: uppercase;
+  color: var(--rose); margin-bottom: 1rem;
+}
+.horario-row {
+  display: flex; justify-content: space-between;
+  font-size: .82rem; color: var(--muted);
+  padding: .4rem 0;
+  border-bottom: 1px solid rgba(201,150,122,.2);
+}
+.horario-row:last-child { border: none; }
+.horario-row strong { color: var(--dark); }
+
+/* ─── FOOTER ─────────────────────────────────── */
+footer {
+  background: var(--dark); color: rgba(255,255,255,.45);
+  padding: 3rem 6rem;
+  display: flex; justify-content: space-between; align-items: center;
+  gap: 1.5rem; flex-wrap: wrap;
+}
+footer .footer-logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.5rem; color: var(--nude); font-weight: 400;
+}
+footer p { font-size: .78rem; }
+footer a { color: var(--rose); text-decoration: none; }
+
+/* ─── WHATSAPP FLOAT ─────────────────────────── */
+.whatsapp-float {
+  position: fixed; bottom: 2rem; right: 2rem; z-index: 900;
+  width: 58px; height: 58px; border-radius: 50%;
+  background: #25D366;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 6px 24px rgba(37,211,102,.45);
+  text-decoration: none; font-size: 1.6rem;
+  transition: transform .3s, box-shadow .3s;
+  animation: pulse-green 2.5s infinite;
+}
+.whatsapp-float:hover {
+  transform: scale(1.1);
+  box-shadow: 0 10px 32px rgba(37,211,102,.6);
+  animation: none;
+}
+.whatsapp-tooltip {
+  position: absolute; right: 70px; white-space: nowrap;
+  background: var(--dark); color: var(--white);
+  padding: .45rem 1rem; border-radius: 8px;
+  font-size: .75rem; font-family: 'Jost', sans-serif;
+  opacity: 0; pointer-events: none; transition: opacity .3s;
+}
+.whatsapp-float:hover .whatsapp-tooltip { opacity: 1; }
+
+/* ─── ANIMATIONS ─────────────────────────────── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(28px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes pulse-green {
+  0%, 100% { box-shadow: 0 6px 24px rgba(37,211,102,.45); }
+  50% { box-shadow: 0 6px 40px rgba(37,211,102,.75); }
+}
+
+.reveal {
+  opacity: 0; transform: translateY(30px);
+  transition: opacity .7s ease, transform .7s ease;
+}
+.reveal.visible {
+  opacity: 1; transform: translateY(0);
+}
+
+/* ─── RESPONSIVE ─────────────────────────────── */
+@media (max-width: 900px) {
+  section { padding: 4rem 2rem; }
+  
+  #home { grid-template-columns: 1fr; }
+  .hero-content { padding: 4rem 2rem 2rem; }
+  .hero-visual { height: 45vh; }
+
+  .agendamento-grid,
+  .contato-grid,
+  #sobre { grid-template-columns: 1fr; gap: 3rem; }
+
+  .sobre-badge { right: 1rem; }
+  .promo-banner { margin: 0 2rem; padding: 2rem; }
+  .gallery-grid { grid-template-columns: 1fr 1fr; }
+  .gallery-item:first-child { grid-column: span 2; }
+  footer { padding: 2.5rem 2rem; flex-direction: column; text-align: center; }
+}
+
+@media (max-width: 600px) {
+  .nav-links { display: none; }
+  .hamburger { display: flex; }
+  .hero-btns { flex-direction: column; }
+  .gallery-grid { grid-template-columns: 1fr; }
+  .gallery-item:first-child { grid-column: span 1; }
+  .form-row { grid-template-columns: 1fr; }
+  .stats-row { grid-template-columns: 1fr 1fr; }
+  .promo-banner { text-align: center; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#home" class="nav-logo">Lash<span>Studio</span></a>
+  <ul class="nav-links">
+    <li><a href="#servicos">Serviços</a></li>
+    <li><a href="#agendamento">Agendar</a></li>
+    <li><a href="#galeria">Galeria</a></li>
+    <li><a href="#sobre">Sobre</a></li>
+    <li><a href="#depoimentos">Depoimentos</a></li>
+    <li><a href="#contato">Contato</a></li>
+  </ul>
+  <button class="hamburger" id="hamburger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-close" id="mobileClose">✕</button>
+  <a href="#home" onclick="closeMobile()">Home</a>
+  <a href="#servicos" onclick="closeMobile()">Serviços</a>
+  <a href="#agendamento" onclick="closeMobile()">Agendar</a>
+  <a href="#galeria" onclick="closeMobile()">Galeria</a>
+  <a href="#sobre" onclick="closeMobile()">Sobre</a>
+  <a href="#depoimentos" onclick="closeMobile()">Depoimentos</a>
+  <a href="#contato" onclick="closeMobile()">Contato</a>
+</div>
+
+<!-- HERO -->
+<section id="home">
+  <div class="hero-content">
+    <p class="hero-eyebrow">Especialista em Extensão de Cílios</p>
+    <h1 class="hero-title">
+      Realce sua<br>
+      <em>beleza natural</em><br>
+      com cílios perfeitos
+    </h1>
+    <p class="hero-subtitle">
+      Técnicas exclusivas que valorizam o seu olhar com leveza, elegância e durabilidade. Cada fio aplicado com precisão artesanal e cuidado absoluto.
+    </p>
+    <div class="hero-btns">
+      <a href="#agendamento" class="btn-primary">
+        📅 Agendar agora
+      </a>
+      <a href="#servicos" class="btn-secondary">Ver serviços</a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-visual-placeholder">
+      <svg class="hero-lash-svg" viewBox="0 0 340 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Stylized eye illustration -->
+        <ellipse cx="170" cy="130" rx="130" ry="68" fill="rgba(253,248,244,0.9)" stroke="#c9967a" stroke-width="1.5"/>
+        <ellipse cx="170" cy="130" rx="46" ry="46" fill="#e8c9b5"/>
+        <ellipse cx="170" cy="130" rx="30" ry="30" fill="#c9967a" opacity=".7"/>
+        <ellipse cx="170" cy="130" rx="18" ry="18" fill="#2c1f1a"/>
+        <ellipse cx="160" cy="122" rx="5" ry="5" fill="white" opacity=".7"/>
+        <!-- Upper lashes -->
+        <path d="M80 110 Q60 72 52 45" stroke="#2c1f1a" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M100 100 Q88 60 84 32" stroke="#2c1f1a" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M122 93 Q116 52 118 22" stroke="#2c1f1a" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M145 89 Q146 46 154 18" stroke="#2c1f1a" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M168 88 Q175 46 190 18" stroke="#2c1f1a" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M192 91 Q205 52 225 26" stroke="#2c1f1a" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M213 98 Q230 62 256 40" stroke="#2c1f1a" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M232 108 Q252 76 280 58" stroke="#2c1f1a" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M248 120 Q270 95 298 80" stroke="#2c1f1a" stroke-width="2.2" stroke-linecap="round"/>
+        <!-- Gold accent -->
+        <circle cx="170" cy="130" r="50" stroke="#c9a96e" stroke-width=".8" stroke-dasharray="4 6" opacity=".5"/>
+        <text x="170" y="195" text-anchor="middle" font-family="Cormorant Garamond, serif" font-size="13" fill="#c9967a" letter-spacing="4" opacity=".7">LASH STUDIO</text>
+      </svg>
+    </div>
+    <div class="hero-badge">
+      <div class="badge-icon">⭐</div>
+      <div class="badge-text">
+        <p>Avaliação média</p>
+        <strong>5.0 • 200+ clientes</strong>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider">✦ Serviços exclusivos ✦</div>
+
+<!-- SERVIÇOS -->
+<section id="servicos">
+  <div class="services-header">
+    <p class="section-label reveal">O que oferecemos</p>
+    <h2 class="section-title reveal">Técnicas que <em>transformam</em></h2>
+    <p class="section-sub reveal">Cada técnica foi escolhida para oferecer resultados incríveis com o máximo de conforto e segurança para os seus cílios.</p>
+  </div>
+
+  <div class="services-grid">
+    <div class="service-card reveal">
+      <div class="service-icon">🪶</div>
+      <div class="service-name">Fio a Fio</div>
+      <div class="service-desc">Extensão clássica e delicada — cada fio sintético é aplicado individualmente sobre o cílio natural. Resultado sutil, natural e elegante.</div>
+      <div class="service-duration">⏱ 2h30 a 3h</div>
+      <div class="service-price">
+        <span class="price-from">a partir de</span>
+        <span class="price-value">R$ 150</span>
+      </div>
+    </div>
+
+    <div class="service-card reveal">
+      <div class="service-icon">✨</div>
+      <div class="service-name">Volume Russo</div>
+      <div class="service-desc">Leques com 2 a 6 fios ultrafinos aplicados em cada cílio natural. Olhar dramático, volumoso e glamouroso com leveza surpreendente.</div>
+      <div class="service-duration">⏱ 3h a 4h</div>
+      <div class="service-price">
+        <span class="price-from">a partir de</span>
+        <span class="price-value">R$ 220</span>
+      </div>
+    </div>
+
+    <div class="service-card reveal">
+      <div class="service-icon">💫</div>
+      <div class="service-name">Híbrido</div>
+      <div class="service-desc">Combinação perfeita entre fio a fio e volume russo. Resultado texturizado e tridimensional — o equilíbrio entre o natural e o volumoso.</div>
+      <div class="service-duration">⏱ 3h</div>
+      <div class="service-price">
+        <span class="price-from">a partir de</span>
+        <span class="price-value">R$ 190</span>
+      </div>
+    </div>
+
+    <div class="service-card reveal">
+      <div class="service-icon">🌿</div>
+      <div class="service-name">Manutenção</div>
+      <div class="service-desc">Reposição dos fios que caíram com o ciclo natural dos cílios. Mantém o resultado perfeito por mais tempo. Recomendada a cada 20-30 dias.</div>
+      <div class="service-duration">⏱ 1h a 2h</div>
+      <div class="service-price">
+        <span class="price-from">a partir de</span>
+        <span class="price-value">R$ 90</span>
+      </div>
+    </div>
+
+    <div class="service-card reveal">
+      <div class="service-icon">🕊️</div>
+      <div class="service-name">Remoção</div>
+      <div class="service-desc">Remoção segura e sem agredir os fios naturais. Utilizamos produtos específicos para dissolver a cola com gentileza total.</div>
+      <div class="service-duration">⏱ 30 min</div>
+      <div class="service-price">
+        <span class="price-from">a partir de</span>
+        <span class="price-value">R$ 50</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROMO BANNER -->
+<div class="promo-banner reveal">
+  <div class="promo-text">
+    <p>🎉 Promoção especial</p>
+    <h3>Combo <strong>Volume Russo + Manutenção</strong><br>por apenas R$ 280</h3>
+  </div>
+  <a href="https://wa.me/5511992129545?text=Olá!%20Quero%20o%20combo%20promocional!" target="_blank" class="btn-promo">
+    Aproveitar agora →
+  </a>
+</div>
+
+<div class="divider">✦</div>
+
+<!-- AGENDAMENTO -->
+<section id="agendamento">
+  <div class="agendamento-grid">
+    <div class="schedule-form reveal">
+      <h3 class="form-title">Agendar horário</h3>
+      <p class="form-sub">Preencha os dados e enviaremos a confirmação pelo WhatsApp</p>
+
+      <div class="form-group">
+        <label>Seu nome</label>
+        <input type="text" id="fname" placeholder="Ex: Ana Carolina">
+      </div>
+      <div class="form-group">
+        <label>WhatsApp</label>
+        <input type="tel" id="fphone" placeholder="(11) 99999-9999">
+      </div>
+      <div class="form-group">
+        <label>Serviço desejado</label>
+        <select id="fservice">
+          <option value="">Selecione o serviço</option>
+          <option value="Fio a Fio – R$ 150">Fio a Fio – a partir de R$ 150</option>
+          <option value="Volume Russo – R$ 220">Volume Russo – a partir de R$ 220</option>
+          <option value="Híbrido – R$ 190">Híbrido – a partir de R$ 190</option>
+          <option value="Manutenção – R$ 90">Manutenção – a partir de R$ 90</option>
+          <option value="Remoção – R$ 50">Remoção – R$ 50</option>
+        </select>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Data preferida</label>
+          <input type="date" id="fdate">
+        </div>
+        <div class="form-group">
+          <label>Horário</label>
+          <select id="ftime">
+            <option value="">Selecione</option>
+            <option>09:00</option>
+            <option>10:00</option>
+            <option>11:00</option>
+            <option>13:00</option>
+            <option>14:00</option>
+            <option>15:00</option>
+            <option>16:00</option>
+            <option>17:00</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Observações (opcional)</label>
+        <textarea id="fobs" placeholder="Ex: é minha primeira vez, tenho alergia a..."></textarea>
+      </div>
+
+      <button class="btn-whatsapp" onclick="sendWhatsApp()">
+        💬 Confirmar pelo WhatsApp
+      </button>
+    </div>
+
+    <div class="schedule-info reveal">
+      <p class="section-label">Por que agendar?</p>
+      <h2 class="section-title" style="font-size:2.2rem;">Sua <em>experiência</em> começa aqui</h2>
+      <div class="info-cards" style="margin-top:2rem;">
+        <div class="info-card">
+          <div class="info-card-icon">🎓</div>
+          <div>
+            <h4>Profissional certificada</h4>
+            <p>Mais de 5 anos de experiência e cursos nacionais e internacionais.</p>
+          </div>
+        </div>
+        <div class="info-card">
+          <div class="info-card-icon">🌸</div>
+          <div>
+            <h4>Produtos premium</h4>
+            <p>Cola hipoalergênica, fios de seda e crinoid para máxima durabilidade.</p>
+          </div>
+        </div>
+        <div class="info-card">
+          <div class="info-card-icon">✅</div>
+          <div>
+            <h4>Higiene impecável</h4>
+            <p>Todo material esterilizado. Ambiente confortável e climatizado.</p>
+          </div>
+        </div>
+        <div class="info-card">
+          <div class="info-card-icon">💝</div>
+          <div>
+            <h4>Atendimento personalizado</h4>
+            <p>Análise do seu olhar e do seu estilo para o resultado ideal para você.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider">✦ Resultados reais ✦</div>
+
+<!-- GALERIA -->
+<section id="galeria">
+  <div class="gallery-header">
+    <p class="section-label reveal">Antes & Depois</p>
+    <h2 class="section-title reveal">Transformações <em>reais</em></h2>
+    <p class="section-sub reveal">Cada foto é de uma cliente real. Os resultados falam por si.</p>
+  </div>
+
+  <div class="gallery-grid">
+    <div class="gallery-item reveal">
+      <div class="gallery-placeholder">
+        <div class="gallery-placeholder-icon">👁️</div>
+        <div class="gallery-placeholder-text">Volume Russo</div>
+      </div>
+      <div class="gallery-overlay">
+        <div class="gallery-label">
+          <span>Antes</span><span>Depois</span>
+        </div>
+      </div>
+    </div>
+    <div class="gallery-item reveal">
+      <div class="gallery-placeholder">
+        <div class="gallery-placeholder-icon">✨</div>
+        <div class="gallery-placeholder-text">Fio a Fio</div>
+      </div>
+      <div class="gallery-overlay">
+        <div class="gallery-label"><span>Antes</span><span>Depois</span></div>
+      </div>
+    </div>
+    <div class="gallery-item reveal">
+      <div class="gallery-placeholder">
+        <div class="gallery-placeholder-icon">💫</div>
+        <div class="gallery-placeholder-text">Híbrido</div>
+      </div>
+      <div class="gallery-overlay">
+        <div class="gallery-label"><span>Antes</span><span>Depois</span></div>
+      </div>
+    </div>
+    <div class="gallery-item reveal">
+      <div class="gallery-placeholder">
+        <div class="gallery-placeholder-icon">🌸</div>
+        <div class="gallery-placeholder-text">Manutenção</div>
+      </div>
+      <div class="gallery-overlay">
+        <div class="gallery-label"><span>Antes</span><span>Depois</span></div>
+      </div>
+    </div>
+    <div class="gallery-item reveal">
+      <div class="gallery-placeholder">
+        <div class="gallery-placeholder-icon">🪶</div>
+        <div class="gallery-placeholder-text">Volume Natural</div>
+      </div>
+      <div class="gallery-overlay">
+        <div class="gallery-label"><span>Antes</span><span>Depois</span></div>
+      </div>
+    </div>
+  </div>
+
+  <p style="text-align:center;margin-top:2.5rem;font-size:.82rem;color:var(--muted);">
+    Veja mais resultados no 
+    <a href="https://instagram.com/seuperfil" target="_blank" style="color:var(--rose);text-decoration:none;">@lashstudio</a>
+  </p>
+</section>
+
+<!-- SOBRE -->
+<section id="sobre">
+  <div class="sobre-visual reveal">
+    <div class="sobre-img-wrap">
+      <div class="sobre-placeholder">
+        <div class="sobre-placeholder-icon">👩‍🎨</div>
+        <p style="font-family:'Cormorant Garamond',serif;font-size:1.1rem;color:rgba(44,31,26,.5);">Sua foto aqui</p>
+      </div>
+    </div>
+    <div class="sobre-badge">
+      <div class="num">+500</div>
+      <div class="txt">clientes satisfeitas</div>
+    </div>
+  </div>
+
+  <div class="sobre-content reveal">
+    <p class="section-label">Quem sou eu</p>
+    <h2 class="section-title">Olá, sou a <em>Ana</em>,<br>sua lash artist</h2>
+    <p class="section-sub">Apaixonada pela arte de realçar a beleza feminina há mais de 5 anos. Cada cliente é única e merece um olhar que reflita sua personalidade. Meu compromisso é com a excelência, saúde dos seus cílios e resultados que durem.</p>
+
+    <div class="certs">
+      <span class="cert-tag">Certificada ABRAFEST</span>
+      <span class="cert-tag">Curso Internacional</span>
+      <span class="cert-tag">Volume Russo Avançado</span>
+      <span class="cert-tag">Mega Lash Pro</span>
+      <span class="cert-tag">Biossegurança</span>
+    </div>
+
+    <a href="#agendamento" class="btn-primary" style="width:fit-content;">
+      Agendar com a Ana →
+    </a>
+
+    <div class="stats-row">
+      <div class="stat-item">
+        <div class="stat-num">5+</div>
+        <div class="stat-label">anos de experiência</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">500+</div>
+        <div class="stat-label">clientes atendidas</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">100%</div>
+        <div class="stat-label">satisfação garantida</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DICAS -->
+<section id="dicas">
+  <div class="dicas-header">
+    <p class="section-label reveal">Cuidados essenciais</p>
+    <h2 class="section-title reveal">Dicas para cílios <em>duradouros</em></h2>
+    <p class="section-sub reveal">Com os cuidados certos, seus cílios duram muito mais e ficam sempre lindos.</p>
+  </div>
+
+  <div class="dicas-grid">
+    <div class="dica-card reveal">
+      <div class="dica-icon">💧</div>
+      <div class="dica-title">Evite água nas primeiras 24h</div>
+      <div class="dica-text">A cola precisa de tempo para curar completamente. Evite chuveiro quente, piscina e vapor.</div>
+    </div>
+    <div class="dica-card reveal">
+      <div class="dica-icon">🚫</div>
+      <div class="dica-title">Sem produtos oleosos</div>
+      <div class="dica-text">Óleos dissolvem a cola e reduzem a durabilidade. Use apenas demaquilantes em gel ou espuma.</div>
+    </div>
+    <div class="dica-card reveal">
+      <div class="dica-icon">🪮</div>
+      <div class="dica-title">Escove com gentileza</div>
+      <div class="dica-text">Use o escovinhas todos os dias no sentido dos cílios para mantê-los alinhados e lindos.</div>
+    </div>
+    <div class="dica-card reveal">
+      <div class="dica-icon">😴</div>
+      <div class="dica-title">Durma de barriga para cima</div>
+      <div class="dica-text">Evite pressionar os cílios no travesseiro. Um fronha de seda ajuda muito!</div>
+    </div>
+    <div class="dica-card reveal">
+      <div class="dica-icon">👁️</div>
+      <div class="dica-title">Não esfregue os olhos</div>
+      <div class="dica-text">O atrito afasta os fios e pode arrancar os cílios naturais. Toque com suavidade.</div>
+    </div>
+    <div class="dica-card reveal">
+      <div class="dica-icon">📅</div>
+      <div class="dica-title">Manutenção a cada 21 dias</div>
+      <div class="dica-text">Para manter o visual sempre impecável, agende a manutenção regularmente.</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider" style="background:var(--white);padding:3rem 2rem;">✦ O que dizem nossas clientes ✦</div>
+
+<!-- DEPOIMENTOS -->
+<section id="depoimentos">
+  <div class="dep-header">
+    <p class="section-label reveal">Depoimentos</p>
+    <h2 class="section-title reveal">Quem já <em>amou</em></h2>
+    <p class="section-sub reveal">Mais de 500 clientes satisfeitas. Veja o que elas têm a dizer.</p>
+  </div>
+
+  <div class="dep-grid">
+    <div class="dep-card reveal">
+      <div class="dep-stars">★★★★★</div>
+      <div class="dep-text">"Minha vida mudou depois que conheci a Ana! Acordo pronta todo dia. Os cílios duram super bem e o atendimento é incrível."</div>
+      <div class="dep-author">
+        <div class="dep-avatar">💁‍♀️</div>
+        <div>
+          <div class="dep-name">Mariana Souza</div>
+          <div class="dep-date">Volume Russo • Março 2025</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="dep-card reveal">
+      <div class="dep-stars">★★★★★</div>
+      <div class="dep-text">"Já fui em outros lugares mas aqui é diferente. A atenção ao detalhe e o carinho no atendimento fazem toda a diferença. Super recomendo!"</div>
+      <div class="dep-author">
+        <div class="dep-avatar">👩‍💼</div>
+        <div>
+          <div class="dep-name">Camila Ribeiro</div>
+          <div class="dep-date">Híbrido • Fevereiro 2025</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="dep-card reveal">
+      <div class="dep-stars">★★★★★</div>
+      <div class="dep-text">"Fiz fio a fio e ficou tão natural que todo mundo perguntava se eram meus cílios de verdade. Durou mais de um mês! Voltarei sempre."</div>
+      <div class="dep-author">
+        <div class="dep-avatar">🌺</div>
+        <div>
+          <div class="dep-name">Juliana Costa</div>
+          <div class="dep-date">Fio a Fio • Janeiro 2025</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="dep-card reveal">
+      <div class="dep-stars">★★★★★</div>
+      <div class="dep-text">"Tenho alergia a cola e a Ana foi extremamente cuidadosa, usou produtos especiais. Me senti segura durante todo o processo. Resultado perfeito!"</div>
+      <div class="dep-author">
+        <div class="dep-avatar">🌷</div>
+        <div>
+          <div class="dep-name">Patricia Alves</div>
+          <div class="dep-date">Volume Russo • Dezembro 2024</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="dep-card reveal">
+      <div class="dep-stars">★★★★★</div>
+      <div class="dep-text">"Estou há 2 anos fazendo manutenção com ela. Não troco por nada! Pontual, caprichosa e o resultado é sempre impecável."</div>
+      <div class="dep-author">
+        <div class="dep-avatar">💜</div>
+        <div>
+          <div class="dep-name">Fernanda Lima</div>
+          <div class="dep-date">Manutenção • Cliente fidelizada</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="dep-card reveal">
+      <div class="dep-stars">★★★★★</div>
+      <div class="dep-text">"Fiz para o meu casamento e chorei de emoção quando vi no espelho. Ficou exatamente como eu sonhava. A Ana entendeu tudo que eu queria!"</div>
+      <div class="dep-author">
+        <div class="dep-avatar">💍</div>
+        <div>
+          <div class="dep-name">Beatriz Santos</div>
+          <div class="dep-date">Híbrido • Noiva • 2024</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTATO -->
+<section id="contato">
+  <div class="contato-grid">
+    <div class="contato-info reveal">
+      <p class="section-label">Fale comigo</p>
+      <h2 class="section-title">Vamos <em>conversar?</em></h2>
+      <p class="section-sub">Estou aqui para tirar suas dúvidas, confirmar agendamentos e te ajudar a escolher a melhor técnica.</p>
+
+      <div class="contact-items">
+        <div class="contact-item">
+          <div class="contact-icon">📱</div>
+          <div>
+            <h4>WhatsApp</h4>
+            <p><a href="https://wa.me/5511992129545" target="_blank">(11) 99999-9999</a><br>Respondo em até 1 hora</p>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">📸</div>
+          <div>
+            <h4>Instagram</h4>
+            <p><a href="https://instagram.com/seuperfil" target="_blank">@lashstudio.ana</a><br>Veja resultados e novidades</p>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">📍</div>
+          <div>
+            <h4>Localização</h4>
+            <p>Rua das Flores, 123 – Jardins<br>São Paulo – SP</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="horario-box" style="margin-top:2rem;">
+        <h4>⏰ Horário de atendimento</h4>
+        <div class="horario-row"><span>Segunda a Sexta</span><strong>09h – 19h</strong></div>
+        <div class="horario-row"><span>Sábados</span><strong>09h – 17h</strong></div>
+        <div class="horario-row"><span>Domingos</span><strong>Somente sob consulta</strong></div>
+      </div>
+    </div>
+
+    <div class="contato-cta reveal">
+      <h3>Pronta para <em style="font-style:italic;color:var(--rose);">transformar</em> o seu olhar?</h3>
+      <p>Entre em contato agora mesmo e garanta seu horário. Vagas limitadas toda semana!</p>
+      <div class="social-btns">
+        <a href="https://wa.me/5511992129545?text=Olá!%20Gostaria%20de%20agendar%20um%20horário!" target="_blank" class="btn-whatsapp" style="text-decoration:none;">
+          💬 Chamar no WhatsApp
+        </a>
+        <a href="https://instagram.com/seuperfil" target="_blank" class="btn-ig">
+          📸 Seguir no Instagram
+        </a>
+      </div>
+
+      <div style="margin-top:2rem;padding:1.5rem;background:var(--blush);border-radius:16px;text-align:left;">
+        <p style="font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;color:var(--rose);margin-bottom:.8rem;">✦ Primeira vez?</p>
+        <p style="font-size:.85rem;color:var(--muted);line-height:1.8;">Mencione que é sua <strong style="color:var(--dark);">primeira visita</strong> ao entrar em contato e ganhe uma <strong style="color:var(--rose);">escovinha de cílios grátis!</strong></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Lash<span style="font-style:italic;color:var(--rose);">Studio</span></div>
+  <p>© 2025 Lash Studio. Todos os direitos reservados.</p>
+  <p>Feito com 💗 para realçar sua beleza</p>
+</footer>
+
+<!-- WHATSAPP FLOAT -->
+<a href="https://wa.me/5511992129545?text=Olá!%20Vim%20pelo%20site%20e%20gostaria%20de%20informações." target="_blank" class="whatsapp-float">
+  <span class="whatsapp-tooltip">Fale agora!</span>
+  💬
+</a>
+
+<script>
+// ── NAV scroll effect
+window.addEventListener('scroll', () => {
+  document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 30);
+});
+
+// ── Mobile menu
+document.getElementById('hamburger').onclick = () => {
+  document.getElementById('mobileMenu').classList.add('open');
+};
+document.getElementById('mobileClose').onclick = closeMobile;
+function closeMobile() {
+  document.getElementById('mobileMenu').classList.remove('open');
+}
+
+// ── Scroll reveal
+const reveals = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((e, i) => {
+    if (e.isIntersecting) {
+      setTimeout(() => e.target.classList.add('visible'), i * 60);
+      observer.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.12 });
+reveals.forEach(el => observer.observe(el));
+
+// ── Set min date on date input
+const dateInput = document.getElementById('fdate');
+if (dateInput) {
+  const today = new Date();
+  const tomorrow = new Date(today);
+  tomorrow.setDate(tomorrow.getDate() + 1);
+  dateInput.min = tomorrow.toISOString().split('T')[0];
+}
+
+// ── WhatsApp booking
+function sendWhatsApp() {
+  const name    = document.getElementById('fname').value.trim();
+  const phone   = document.getElementById('fphone').value.trim();
+  const service = document.getElementById('fservice').value;
+  const date    = document.getElementById('fdate').value;
+  const time    = document.getElementById('ftime').value;
+  const obs     = document.getElementById('fobs').value.trim();
+
+  if (!name || !phone || !service || !date || !time) {
+    alert('Por favor, preencha todos os campos obrigatórios.');
+    return;
+  }
+
+  const formattedDate = new Date(date + 'T00:00:00').toLocaleDateString('pt-BR');
+  let msg = `Olá! Gostaria de agendar um horário 💗\n\n`;
+  msg += `👤 Nome: ${name}\n`;
+  msg += `📱 Telefone: ${phone}\n`;
+  msg += `💅 Serviço: ${service}\n`;
+  msg += `📅 Data: ${formattedDate}\n`;
+  msg += `⏰ Horário: ${time}`;
+  if (obs) msg += `\n📝 Observações: ${obs}`;
+
+  const wa = `https://wa.me/5511992129545?text=${encodeURIComponent(msg)}`;
+  window.open(wa, '_blank');
+}
+</script>
+</body>
+</html>
